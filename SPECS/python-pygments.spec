@@ -20,7 +20,7 @@
 
 Name:           python-pygments
 Version:        2.2.0
-Release:        19%{?dist}
+Release:        20%{?dist}
 Summary:        %{sum}
 
 License:        BSD
@@ -169,6 +169,10 @@ ln -s pygmentize-%{python3_version} %{buildroot}%{_bindir}/pygmentize-3
 %endif
 
 %changelog
+* Wed Apr 03 2019 Tomas Orsava <torsava@redhat.com> - 2.2.0-20
+- Bumping due to problems with modular RPM upgrade path (#1695587)
+- Related: rhbz#1693974
+
 * Mon Sep 17 2018 Lumír Balhar <lbalhar@redhat.com> - 2.2.0-19
 - Get rid of unversioned Python dependencies
 - Resolves: rhbz#1628242

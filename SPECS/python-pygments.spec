@@ -20,7 +20,7 @@
 
 Name:           python-pygments
 Version:        2.2.0
-Release:        21%{?dist}
+Release:        22%{?dist}
 Summary:        %{sum}
 
 License:        BSD
@@ -32,6 +32,11 @@ BuildArch:      noarch
 # Fix CVE-2021-20270: infinite loop in SML lexer which may lead to DoS
 # Resolved upstream: https://github.com/pygments/pygments/commit/f91804ff4772e3ab41f46e28d370f57898700333
 Patch1:         CVE-2021-20270-infinite-loop-in-SML-lexer.patch
+
+# CVE-2021-27291: ReDos via crafted malicious input
+# Tracking bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2021-27291
+# Upstream fix: https://github.com/pygments/pygments/commit/2e7e8c4a7b318f4032493773732754e418279a14
+Patch2:         CVE-2021-27291.patch
 
 %if %{with python3}
 BuildRequires:  python3-sphinx
@@ -110,6 +115,7 @@ need to prettify source code. Highlights are:
 %setup -q -n %{upstream_name}-%{version}
 %patch0 -p 1
 %patch1 -p1
+%patch2 -p1
 
 %build
 %{__sed} -i 's/\r//' LICENSE
@@ -174,6 +180,10 @@ ln -s pygmentize-%{python3_version} %{buildroot}%{_bindir}/pygmentize-3
 %endif
 
 %changelog
+* Thu Apr 22 2021 Lumír Balhar <lbalhar@redhat.com> - 2.2.0-22
+- Fix CVE-2021-27291: ReDos via crafted malicious input
+Resolves: rhbz#1943459 rhbz#1943460
+
 * Wed Mar 03 2021 Charalampos Stratakis <cstratak@redhat.com> - 2.2.0-21
 - Fix CVE-2021-20270: infinite loop in SML lexer which may lead to DoS
 Resolves: rhbz#1933876
